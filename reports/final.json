@@ -1,0 +1,38 @@
+{
+  "winner": "full",
+  "published_method": "full",
+  "size": 300,
+  "seed": 7,
+  "scores": {
+    "majority": {
+      "test": {
+        "accuracy": 0.2916666666666667,
+        "macro_f1": 0.11290322580645161
+      },
+      "own": {
+        "accuracy": 0.25,
+        "macro_f1": 0.1
+      }
+    },
+    "tfidf": {
+      "test": {
+        "accuracy": 0.8583333333333333,
+        "macro_f1": 0.8535277634627052
+      },
+      "own": {
+        "accuracy": 0.75,
+        "macro_f1": 0.7464922332569393
+      }
+    },
+    "full": {
+      "test": {
+        "accuracy": 0.8791666666666667,
+        "macro_f1": 0.8782926702926702
+      },
+      "own": {
+        "accuracy": 0.925,
+        "macro_f1": 0.925956937799043
+      }
+    }
+  }
+}

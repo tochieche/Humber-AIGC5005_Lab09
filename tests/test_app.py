@@ -10,8 +10,11 @@ def test_app(tiny_source, monkeypatch):
 
     model = AutoModelForSequenceClassification.from_pretrained(tiny_source)
     model.config.id2label = dict(enumerate(LABELS))
-    monkeypatch.setattr(app, "load_model", lambda: (
-        AutoTokenizer.from_pretrained(tiny_source), model.eval()))
+    monkeypatch.setattr(
+        app,
+        "load_model",
+        lambda: (AutoTokenizer.from_pretrained(tiny_source), model.eval()),
+    )
     result = app.classify("bike")
     assert set(result) == set(LABELS)
     assert sum(result.values()) == pytest.approx(1.0)

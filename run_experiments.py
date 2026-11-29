@@ -28,11 +28,18 @@ def main():
                 else:
                     model, tok, history = train_model(sample, val, method, seed)
                     guesses = predict(model, tok, val)
-                    epochs.extend(dict(size=size, seed=seed, method=method, **h)
-                                  for h in history)
+                    epochs.extend(
+                        dict(size=size, seed=seed, method=method, **h) for h in history
+                    )
                     del model
-                rows.append(dict(size=size, seed=seed, method=method,
-                                 **scores(val.label, guesses)))
+                rows.append(
+                    dict(
+                        size=size,
+                        seed=seed,
+                        method=method,
+                        **scores(val.label, guesses),
+                    )
+                )
                 pd.DataFrame(rows).to_csv(report / "results.csv", index=False)
                 pd.DataFrame(epochs).to_csv(report / "epochs.csv", index=False)
     results = pd.DataFrame(rows)
@@ -44,8 +51,13 @@ def main():
     # Choose on validation only. Use the first seed, not the luckiest one.
     sample = small_sample(train, max(SIZES), SEEDS[0])
     own = pd.read_csv("data/own_messages.csv")
-    final = {"winner": winner, "published_method": neural, "size": max(SIZES),
-             "seed": SEEDS[0], "scores": {}}
+    final = {
+        "winner": winner,
+        "published_method": neural,
+        "size": max(SIZES),
+        "seed": SEEDS[0],
+        "scores": {},
+    }
     for method in dict.fromkeys(["majority", "tfidf", winner, neural]):
         if method in ("majority", "tfidf"):
             fitted = fit_baseline(method, sample)
@@ -53,8 +65,10 @@ def main():
         else:
             model, tok, _ = train_model(sample, val, method, SEEDS[0])
             test_pred, own_pred = predict(model, tok, test), predict(model, tok, own)
-        final["scores"][method] = {"test": scores(test.label, test_pred),
-                                  "own": scores(own.label, own_pred)}
+        final["scores"][method] = {
+            "test": scores(test.label, test_pred),
+            "own": scores(own.label, own_pred),
+        }
         if method == winner:
             matrix(test.label, test_pred, report / "confusion_matrix.png")
         if method == neural:

@@ -14,18 +14,34 @@ BASE = "distilbert/distilbert-base-uncased"
 
 
 def encode(rows, tokenizer):
-    # Turn words into numbers and cut long messages at 64 tokens.
+    # Create an empty list to store our messages.
     items = []
+
     for row in rows.itertuples():
-        item = tokenizer(row.text, truncation=True, max_length=64)
+        # Turn words into numbers that DistilBERT understands.
+        # Do not create token_type_ids because DistilBERT
+        # does not use them.
+        item = tokenizer(
+            row.text,
+            truncation=True,
+            max_length=64,
+            return_token_type_ids=False,
+        )
+
+        # Change the category name into a number.
         item["labels"] = LABELS.index(row.label)
+
+        # Add the message to our list.
         items.append(item)
+
     return items
 
 
 def loader(rows, tokenizer, shuffle=False):
     return DataLoader(
-        encode(rows, tokenizer), batch_size=16, shuffle=shuffle,
+        encode(rows, tokenizer),
+        batch_size=16,
+        shuffle=shuffle,
         collate_fn=DataCollatorWithPadding(tokenizer),
     )
 
@@ -50,7 +66,9 @@ def train_model(train, val, method, seed, epochs=3, lr=None, source=BASE):
     set_seed(seed)
     tokenizer = AutoTokenizer.from_pretrained(source)
     model = AutoModelForSequenceClassification.from_pretrained(
-        source, num_labels=4, id2label=dict(enumerate(LABELS)),
+        source,
+        num_labels=4,
+        id2label=dict(enumerate(LABELS)),
         label2id={name: i for i, name in enumerate(LABELS)},
     )
     if method == "head":

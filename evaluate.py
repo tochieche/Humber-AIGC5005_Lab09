@@ -5,9 +5,12 @@ from prepare import LABELS
 
 
 def scores(actual, predicted):
-    return {"accuracy": float(accuracy_score(actual, predicted)),
-            "macro_f1": float(f1_score(actual, predicted, labels=LABELS,
-                                       average="macro", zero_division=0))}
+    return {
+        "accuracy": float(accuracy_score(actual, predicted)),
+        "macro_f1": float(
+            f1_score(actual, predicted, labels=LABELS, average="macro", zero_division=0)
+        ),
+    }
 
 
 def curve(results, path):
@@ -24,8 +27,9 @@ def curve(results, path):
 
 
 def matrix(actual, predicted, path):
-    ConfusionMatrixDisplay.from_predictions(actual, predicted, labels=LABELS,
-                                           xticks_rotation=30)
+    ConfusionMatrixDisplay.from_predictions(
+        actual, predicted, labels=LABELS, xticks_rotation=30
+    )
     plt.tight_layout()
     plt.savefig(path)
     plt.close()
